@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>United Fleet Lookup – Fleet Overview</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <!-- Floating header -->
+  <header class="ufl-header">
+    <div class="ufl-header-inner">
+      <div class="ufl-brand">United Fleet Lookup</div>
+
+      <nav class="ufl-nav">
+        <a href="/" class="nav-tab">Fleet Lookup</a>
+        <a href="/fleet-overview.html" class="nav-tab active">Fleet Overview</a>
+        <a href="/livery-tracking.html" class="nav-tab">Livery Tracking</a>
+        <a href="/next-tracking.html" class="nav-tab">NEXT Tracking</a>
+        <a href="https://unitedfleetlookup.com/wp-login.php" class="nav-login">Log In</a>
+      </nav>
+    </div>
+
+  <!-- Hero strip -->
+  <section class="ufl-hero-strip">
+    <div class="ufl-hero-inner">
+      <h1 class="ufl-hero-title">Fleet Overview</h1>
+      <p class="ufl-hero-sub">
+        A single view of United’s fleet by family and variant, updated in real time from the registry.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main>
+    <section class="ufl-section">
+      <div class="ufl-section-inner container-wide">
+
+        <div class="analytics-card" id="fleet-overview-card">
+          <div class="breakdown-title">Fleet by Family &amp; Variant</div>
+          <div id="fleet-meta" class="breakdown-total">Loading…</div>
+
+          <div class="variant-table-wrapper">
+            <table class="variant-table" id="fleetOverviewTable">
+              <thead>
+                <tr>
+                  <th>Family</th>
+                  <th>Variant</th>
+                  <th class="numeric">Count</th>
+                  <th class="numeric">% of Fleet</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- JS will inject rows -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; <span id="year"></span> United Fleet Lookup. Data is unofficial and subject to change.
+  </footer>
+
+  <!-- FLEET OVERVIEW LOGIC -->
+  <script type="module" src="assets/fleet-overview.js"></script>
+</body>
+</html>

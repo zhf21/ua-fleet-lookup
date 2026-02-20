@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>United Fleet Lookup</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google AdSense -->
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8223191710151053"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Jetstream-like Font Stack -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+
+  <body>
+    <!-- Floating header -->
+    <header class="ufl-header">
+      <div class="ufl-header-inner">
+        <div class="ufl-brand">United Fleet Lookup</div>
+
+        <nav class="ufl-nav">
+          <a href="/index.php" class="nav-tab">About</a>
+          <a href="/lookup.html" class="nav-tab active">Fleet Lookup</a>
+          <a href="/livery-tracking.html" class="nav-tab">Livery Tracking</a>
+          <a href="/next-tracking.html" class="nav-tab">NEXT Tracking</a>
+        </nav>
+      </div>
+
+      <!-- Optional runway bar – add 'runway-active' to enable animation -->
+      <div class="ufl-runway-bar runway-active"></div>
+    </header>
+
+    <main>
+      <!-- About / Contexct Panel -->
+      <section class="ufl-section ufl-about">
+        <div class="ufl-section-inner ufl-about-card">
+          <div class="ufl-about-header">
+            <h2>What is United Fleet Lookup?</h2>
+            <span class="ufl-about-badge">Community Resource</span>
+          </div>
+
+          <p>
+            United Fleet Lookup is an independently maintained reference tool for
+            aviation enthusiasts, frequent flyers, and industry observers seeking quick
+            access to information about United Airlines’ active fleet.
+          </p>
+
+          <p>
+            Users can search aircraft by registration, fleet number, or aircraft type to
+            better understand fleet composition, aircraft variants, and operational
+            capacity. Data is compiled from publicly available aviation sources and
+            reviewed regularly.
+          </p>
+
+          <p class="ufl-about-disclaimer">
+            <small>
+              <i>Not affiliated with or endorsed by United Airlines.</i>
+            </small>
+          </p>
+
+          <div class="ufl-section-inner">
+            <div class="search-card">
+              <div class="search-card-header">
+                <span class="search-label">Search the fleet</span>
+              </div>
+
+              <div class="search-box-container">
+                <div class="search-box fleet-search-box">
+                  <label for="searchType">Search by:</label>
+
+                  <select id="searchType">
+                    <option value="registration">Registration (Tail Number)</option>
+                    <option value="fleet">Fleet Number</option>
+                    <option value="atype">Aircraft Type</option>
+                  </select>
+
+                  <!-- Aircraft Type -->
+                  <select id="genericTypeSelect" style="display: none">
+                    <option value="">-- Aircraft Type --</option>
+                  </select>
+
+                  <!-- Variant -->
+                  <select id="variantSelect" style="display: none">
+                    <option value="">-- Variant (optional) --</option>
+                  </select>
+
+                  <!-- Subvariant -->
+                  <select id="subVariantSelect" style="display: none">
+                    <option value="">-- Subvariant (optional) --</option>
+                  </select>
+
+                  <input
+                    id="searchInput"
+                    type="text"
+                    placeholder="e.g. N801UA"
+                    style="display: inline-block"
+                  />
+
+                  <button id="searchButton">Search</button>
+                </div>
+              </div>
+
+              <p class="search-hint">
+                <small>
+                  Tip: Fleet number can be found in the United app under
+                  <span>"Aircraft details</span>".
+                </small>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results Section -->
+      <section class="ufl-section">
+        <div class="ufl-section-inner">
+          <div class="container">
+            <div class="message" id="message"></div>
+
+            <div class="result-wrapper">
+              <div id="result"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="last-updated" class="last-updated">Last updated on —</div>
+
+    <footer>
+      &copy; <span id="year"></span> United Fleet Lookup
+    </footer>
+
+    <!-- Donate Modal -->
+    <div id="donate-overlay" class="donate-overlay" hidden>
+      <div
+        class="donate-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="donate-title"
+      >
+        <button class="donate-close" aria-label="Close donation prompt">
+          &times;
+        </button>
+
+        <h2 id="donate-title">Support United Fleet Lookup</h2>
+
+        <p>
+          United Fleet Lookup is independently maintained and funded out of pocket.
+          If you find this tool useful, please consider supporting its continued
+          development.
+        </p>
+
+        <a
+          href="https://buy.stripe.com/6oUcN59jQcaG34Y1s8co000"
+          class="donate-button"
+          target="_blank"
+          rel="noopener"
+        >
+          Donate
+        </a>
+      </div>
+    </div>
+
+    <!-- Main JS as ES module -->
+    <script type="module" src="assets/main.js?v=5"></script>
+  </body>
+</html>

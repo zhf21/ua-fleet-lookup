@@ -1,0 +1,105 @@
+/* ========================================================= */
+/*               COMING SOON PAGE — CUSTOM STYLES            */
+/* ========================================================= */
+
+:root {
+  --ua-blue: #005DAA;
+  --ua-blue-light: #1A73E8;
+  --ua-blue-dark: #002244;
+  --ua-titleblue: #001A45;
+}
+
+body {
+  background: radial-gradient(circle at center,
+    rgba(255,255,255,0.93) 0%,
+    rgba(248,249,252,0.88) 40%,
+    rgba(242,244,248,0.82) 100%
+  );
+}
+
+/* Ensure runway bar stays directly under header */
+.ufl-header {
+  padding-bottom: 0;
+}
+
+.ufl-runway-bar {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  height: 5px;
+}
+
+/* ========================================================= */
+/*                        HERO CONTENT                       */
+/* ========================================================= */
+
+.cs-main {
+  text-align: center;
+  padding: 6rem 1rem 4rem;
+}
+
+/* Hover state (now default) */
+.cs-hero-container {
+  display: inline-block;
+  padding: 2.5rem 3rem;
+  background: rgba(255,255,255,0.72);
+  backdrop-filter: blur(8px);
+  border-radius: 16px;
+  box-shadow: 0 16px 42px rgba(0,0,0,0.10);
+  transform: translateY(-6px);               /* final hover position */
+  animation: csHoverLoad 10.0s ease-out forwards; /* animate into it */
+}
+
+/* Remove actual hover effect */
+.cs-hero-container:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 42px rgba(0,0,0,0.10);
+}
+
+/* Title */
+.cs-title {
+  font-size: 2.85rem;
+  font-weight: 700;
+  margin-bottom: 1.8rem;
+  letter-spacing: -0.75px;
+  color: var(--ua-titleblue);
+  text-shadow: 0 3px 8px rgba(0,0,0,0.10);
+}
+
+/* Subtitle */
+.cs-subtitle {
+  font-size: 1.23rem;
+  line-height: 1.55;
+  max-width: 700px;
+  margin: 0 auto 1.8rem;
+  color: #333;
+}
+
+/* Tagline */
+.cs-tagline {
+  font-size: 1.1rem;
+  color: var(--ua-blue-dark);
+  letter-spacing: 0.25px;
+  margin-top: 1.2rem;
+  opacity: 0.85;
+}
+
+/* ========================================================= */
+/*                    ANIMATIONS                             */
+/* ========================================================= */
+
+/* Animate "from original position" to "hovered" position */
+@keyframes csHoverLoad {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+    box-shadow: 0 0 0 rgba(0,0,0,0);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 42px rgba(0,0,0,0.10);
+  }
+}

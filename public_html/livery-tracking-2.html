@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Livery Tracking (Test) – United Fleet Lookup</title>
+
+    <!-- Google AdSense -->
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8223191710151053"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Test CSS -->
+    <link rel="stylesheet" href="assets/styles-livery-tracking-test.css" />
+  </head>
+
+  <body>
+    <header class="ufl-header">
+      <div class="ufl-header-inner">
+        <div class="ufl-brand">United Fleet Lookup</div>
+
+        <nav class="ufl-nav" aria-label="Primary">
+          <a class="nav-tab" href="/index.php">About</a>
+          <a class="nav-tab" href="/lookup-2.html">Fleet Lookup</a>
+          <a class="nav-tab active" href="/livery-tracking-2.html">Livery Tracking (Test)</a>
+          <a class="nav-tab" href="/next-tracking.html">NEXT Tracking</a>
+        </nav>
+      </div>
+
+      <div class="ufl-runway-bar runway-active"></div>
+    </header>
+
+    <main class="container">
+      <!-- Livery Distribution -->
+      <section class="analytics-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Livery Distribution</div>
+            <div class="card-subtitle">
+              Star Alliance variants are rolled into their parent livery categories.
+            </div>
+          </div>
+          <div id="fleet-pill" class="pill pill-neutral">Loading…</div>
+        </div>
+
+        <div class="livery-flex-wrap">
+          <div class="livery-left">
+            <div id="livery-breakdown"></div>
+          </div>
+
+          <div class="livery-chart-right">
+            <div class="chart-wrapper">
+              <canvas id="liveryChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Painted vs Total by Type -->
+      <section class="analytics-card" style="margin-top: 18px">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Painted (Evo Blue) vs Total by Aircraft Type</div>
+            <div class="card-subtitle">
+              Expand a type to see registrations. Evo Blue aircraft are highlighted in green.
+            </div>
+          </div>
+          <div id="totals-pill" class="pill pill-neutral">—</div>
+        </div>
+
+        <div id="painted-by-type"></div>
+      </section>
+    </main>
+
+    <footer class="ufl-footer">
+      &copy; <span id="year"></span> United Fleet Lookup
+      <div class="ufl-footer-disclaimer">
+        Not affiliated with or endorsed by United Airlines.
+      </div>
+    </footer>
+
+    <!-- Vendor -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- App -->
+    <script type="module" src="assets/livery-tracking-test.js"></script>
+  </body>
+</html>

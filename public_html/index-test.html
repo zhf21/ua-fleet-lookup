@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>United Fleet Lookup</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google AdSense -->
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8223191710151053"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Jetstream-like Font Stack -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- HOME CSS (dedicated) -->
+    <link rel="stylesheet" href="assets/styles-index-test.css" />
+  </head>
+
+  <body>
+    <!-- Floating header -->
+    <header class="ufl-header">
+      <div class="ufl-header-inner">
+        <a class="ufl-brand" href="/" aria-label="United Fleet Lookup Home">
+          <span class="ufl-brand-mark" aria-hidden="true"></span>
+          <span class="ufl-brand-text">United Fleet Lookup</span>
+        </a>
+
+        <nav class="ufl-header-nav">
+          <a class="ufl-nav-link" href="/lookup.html">Fleet Lookup</a>
+
+          <a
+            class="ufl-donate-cta"
+            href="https://buy.stripe.com/6oUcN59jQcaG34Y1s8co000"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Donate
+          </a>
+        </nav>
+      </div>
+
+      <!-- Optional runway bar – add 'runway-active' to enable animation -->
+      <div class="ufl-runway-bar runway-active"></div>
+    </header>
+
+    <main class="ufl-main">
+      <!-- HERO -->
+      <section class="ufl-hero">
+        <div class="ufl-shell ufl-hero-inner">
+          <div class="ufl-hero-left">
+            <div class="ufl-hero-kicker">
+              <span class="ufl-pill">Community Resource</span>
+              <span class="ufl-pill ufl-pill--muted" id="lastUpdatedPill">
+                Last update: <span id="lastUpdated">—</span>
+              </span>
+            </div>
+
+            <h1 class="ufl-hero-title">
+              United’s fleet, at a glance —
+              <span class="ufl-hero-accent">then drill down</span>.
+            </h1>
+
+            <p class="ufl-hero-sub">
+              A fast, curated view of the active fleet: variants, configurations, paint status,
+              NEXT progress, Starlink installs, milestones — plus a lookup tool when you need the details.
+            </p>
+
+            <div class="ufl-hero-actions">
+              <a href="/lookup.html" class="ufl-btn ufl-btn--primary">
+                Go to Fleet Lookup
+                <span class="ufl-btn-icon" aria-hidden="true">→</span>
+              </a>
+
+              <a href="#dashboard" class="ufl-btn ufl-btn--ghost">
+                View Dashboard
+              </a>
+            </div>
+          </div>
+
+          <div class="ufl-hero-right">
+            <div class="ufl-hero-card">
+              <div class="ufl-hero-card-top">
+                <div class="ufl-hero-card-title">Snapshot</div>
+                <div class="ufl-hero-card-meta">
+                  <span class="ufl-dot"></span>
+                  <span id="snapshotStatus">Live dataset</span>
+                </div>
+              </div>
+
+              <div class="ufl-mini-grid">
+                <div class="ufl-mini-stat">
+                  <div class="ufl-mini-label">Active aircraft</div>
+                  <div class="ufl-mini-value" id="kpi_activeAircraft">—</div>
+                </div>
+
+                <div class="ufl-mini-stat">
+                  <div class="ufl-mini-label">Fleet types</div>
+                  <div class="ufl-mini-value" id="kpi_fleetTypes">—</div>
+                </div>
+
+                <div class="ufl-mini-stat">
+                  <div class="ufl-mini-label">Evo Blue</div>
+                  <div class="ufl-mini-value" id="kpi_evoBlue">—</div>
+                </div>
+
+                <div class="ufl-mini-stat">
+                  <div class="ufl-mini-label">Starlink</div>
+                  <div class="ufl-mini-value" id="kpi_starlink">—</div>
+                </div>
+              </div>
+
+              <div class="ufl-hero-card-footer">
+                <div class="ufl-chip-row">
+                  <span class="ufl-chip" id="chip_next">NEXT: —</span>
+                  <span class="ufl-chip" id="chip_paint">Paint: —</span>
+                  <span class="ufl-chip" id="chip_widebody">Widebody: —</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ufl-hero-card ufl-hero-card--soft">
+              <div class="ufl-hero-card-top">
+                <div class="ufl-hero-card-title">Quick Search</div>
+                <div class="ufl-hero-card-meta"></div>
+              </div>
+
+              <div class="ufl-quick-search">
+                <a class="ufl-qs-btn" href="/lookup.html?mode=registration">
+                  Registration
+                </a>
+                <a class="ufl-qs-btn" href="/lookup.html?mode=fleet">
+                  Fleet #
+                </a>
+                <a class="ufl-qs-btn" href="/lookup.html?mode=type">
+                  Aircraft type
+                </a>
+              </div>
+
+              <div class="ufl-qs-hint">
+                Tip: You can deep-link modes via query params (optional).
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DASHBOARD -->
+      <section class="ufl-dashboard" id="dashboard">
+        <div class="ufl-shell">
+          <div class="ufl-section-head">
+            <h2 class="ufl-section-title">Fleet Dashboard</h2>
+            <p class="ufl-section-sub">
+              The “first glance” stuff — totals, progress, and what’s changing.
+            </p>
+          </div>
+
+          <div class="ufl-kpi-grid">
+            <article class="ufl-kpi">
+              <div class="ufl-kpi-top">
+                <div class="ufl-kpi-title">Active Fleet</div>
+                <div class="ufl-kpi-badge">Total</div>
+              </div>
+              <div class="ufl-kpi-value" id="kpi_totalFleet">—</div>
+              <div class="ufl-kpi-foot">
+                <span class="ufl-kpi-note" id="kpi_totalFleet_note">Includes active aircraft only</span>
+              </div>
+            </article>
+
+            <article class="ufl-kpi">
+              <div class="ufl-kpi-top">
+                <div class="ufl-kpi-title">Narrowbody / Widebody</div>
+                <div class="ufl-kpi-badge ufl-kpi-badge--muted">Split</div>
+              </div>
+              <div class="ufl-kpi-value">
+                <span id="kpi_narrowbody">—</span>
+                <span class="ufl-kpi-sep">/</span>
+                <span id="kpi_widebody">—</span>
+              </div>
+              <div class="ufl-kpi-foot">
+                <span class="ufl-kpi-note" id="kpi_split_note">NB / WB counts</span>
+              </div>
+            </article>
+
+            <article class="ufl-kpi">
+              <div class="ufl-kpi-top">
+                <div class="ufl-kpi-title">NEXT Program</div>
+                <div class="ufl-kpi-badge ufl-kpi-badge--good">Progress</div>
+              </div>
+              <div class="ufl-kpi-value" id="kpi_nextProgress">—</div>
+              <div class="ufl-kpi-foot">
+                <span class="ufl-kpi-note" id="kpi_nextProgress_note">Completed / In progress</span>
+              </div>
+            </article>
+
+            <article class="ufl-kpi">
+              <div class="ufl-kpi-top">
+                <div class="ufl-kpi-title">Connectivity</div>
+                <div class="ufl-kpi-badge ufl-kpi-badge--brand">Starlink</div>
+              </div>
+              <div class="ufl-kpi-value" id="kpi_starlinkProgress">—</div>
+              <div class="ufl-kpi-foot">
+                <span class="ufl-kpi-note" id="kpi_starlinkProgress_note">Installed / Planned</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="ufl-panel-grid">
+            <section class="ufl-panel">
+              <div class="ufl-panel-head">
+                <h3 class="ufl-panel-title">Highlights</h3>
+                <div class="ufl-panel-meta">Most relevant headline stats</div>
+              </div>
+
+              <div class="ufl-highlight-list">
+                <div class="ufl-highlight">
+                  <div class="ufl-highlight-label">Top type by count</div>
+                  <div class="ufl-highlight-value" id="hl_topType">—</div>
+                </div>
+
+                <div class="ufl-highlight">
+                  <div class="ufl-highlight-label">Newest delivery</div>
+                  <div class="ufl-highlight-value" id="hl_newestDelivery">—</div>
+                </div>
+
+                <div class="ufl-highlight">
+                  <div class="ufl-highlight-label">Most recent first flight</div>
+                  <div class="ufl-highlight-value" id="hl_recentFirstFlight">—</div>
+                </div>
+
+                <div class="ufl-highlight">
+                  <div class="ufl-highlight-label">Paint status</div>
+                  <div class="ufl-highlight-value" id="hl_paintStatus">—</div>
+                </div>
+              </div>
+
+              <div class="ufl-panel-actions">
+                <a class="ufl-link" href="/lookup.html">Open lookup →</a>
+              </div>
+            </section>
+
+            <section class="ufl-panel">
+              <div class="ufl-panel-head">
+                <h3 class="ufl-panel-title">Recent Changes</h3>
+                <div class="ufl-panel-meta">Auto-filled by your data/JS when ready</div>
+              </div>
+
+              <div class="ufl-feed" id="recentFeed">
+                <div class="ufl-feed-item ufl-feed-item--placeholder">
+                  <div class="ufl-feed-dot"></div>
+                  <div class="ufl-feed-content">
+                    <div class="ufl-feed-title">No feed data yet</div>
+                    <div class="ufl-feed-sub">Wire this to your update log (optional)</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ufl-panel-actions">
+                <a class="ufl-link" href="/lookup.html">Search an aircraft →</a>
+              </div>
+            </section>
+
+            <section class="ufl-panel ufl-panel--wide">
+              <div class="ufl-panel-head">
+                <h3 class="ufl-panel-title">Quick Actions</h3>
+                <div class="ufl-panel-meta">Common entry points</div>
+              </div>
+
+              <div class="ufl-action-grid">
+                <a class="ufl-action" href="/lookup.html">
+                  <div class="ufl-action-title">Fleet Lookup</div>
+                  <div class="ufl-action-sub">Registration, fleet #, aircraft type</div>
+                </a>
+
+                <a class="ufl-action" href="/lookup.html#overview">
+                  <div class="ufl-action-title">Fleet Overview</div>
+                  <div class="ufl-action-sub">Browse by family &amp; variant</div>
+                </a>
+
+                <a class="ufl-action" href="/lookup.html#livery">
+                  <div class="ufl-action-title">Livery / Paint</div>
+                  <div class="ufl-action-sub">Evo Blue, globe, status tracking</div>
+                </a>
+
+                <a class="ufl-action" href="/lookup.html#connectivity">
+                  <div class="ufl-action-title">Connectivity</div>
+                  <div class="ufl-action-sub">Starlink progress &amp; installs</div>
+                </a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT (clean, tighter, modern cards) -->
+      <section class="ufl-about">
+        <div class="ufl-shell">
+          <div class="ufl-about-grid">
+            <article class="ufl-about-card">
+              <h3>What is United Fleet Lookup?</h3>
+              <p>
+                An independently maintained reference tool for aviation enthusiasts, frequent flyers,
+                and industry observers seeking quick access to United’s active fleet details.
+              </p>
+              <p class="ufl-about-muted">
+                Search aircraft by registration, fleet number, or type — plus curated fields like paint,
+                NEXT, Starlink, and milestone dates.
+              </p>
+            </article>
+
+            <article class="ufl-about-card">
+              <h3>Why does it exist?</h3>
+              <p>
+                Many public sources are great — but the details you want are scattered. This consolidates
+                the “fleet nerd” fields into one place with a fast lookup experience.
+              </p>
+              <p class="ufl-about-muted">I hope you find it useful. <span class="ufl-sign">— Zack</span></p>
+            </article>
+          </div>
+
+          <div class="ufl-cta-band">
+            <a href="/lookup.html" class="ufl-btn ufl-btn--primary ufl-btn--xl">
+              Go to Fleet Lookup
+              <span class="ufl-btn-icon" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ufl-footer">
+      &copy; <span id="year"></span> United Fleet Lookup
+      <div class="ufl-footer-disclaimer">
+        <i>Not affiliated with or endorsed by United Airlines.</i>
+      </div>
+    </footer>
+
+    <!-- Keep your existing JS -->
+    <script type="module" src="assets/main.js?v=5"></script>
+  </body>
+</html>

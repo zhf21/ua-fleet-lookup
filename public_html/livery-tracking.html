@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Livery Tracking – United Fleet Lookup</title>
+
+    <!-- Google AdSense -->
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8223191710151053"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+
+  <body>
+    <!-- Floating header -->
+    <header class="ufl-header">
+      <div class="ufl-header-inner">
+        <div class="ufl-brand">United Fleet Lookup</div>
+
+        <nav class="ufl-nav" aria-label="Primary">
+          <a class="nav-tab" href="/index.php">About</a>
+          <a class="nav-tab" href="/lookup.html">Fleet Lookup</a>
+          <a class="nav-tab active" href="/livery-tracking.html">Livery Tracking</a>
+          <a class="nav-tab" href="/next-tracking.html">NEXT Tracking</a>
+        </nav>
+      </div>
+
+      <!-- Optional runway bar – add 'runway-active' to enable animation -->
+      <div class="ufl-runway-bar runway-active"></div>
+    </header>
+
+    <main class="container">
+      <!-- ========================================================= -->
+      <!-- LIVERY DISTRIBUTION (TABLE + PIE CHART)                   -->
+      <!-- ========================================================= -->
+      <section class="analytics-card" style="padding: 24px">
+        <div class="livery-flex-wrap">
+          <!-- Table -->
+          <div id="livery-breakdown" class="livery-left"></div>
+
+          <!-- Pie chart -->
+          <div class="chart-wrapper livery-chart-right">
+            <canvas id="liveryChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PAINTED VS TOTAL BY AIRCRAFT TYPE                         -->
+      <!-- ========================================================= -->
+      <section style="margin-top: 32px">
+        <div class="breakdown-title">Painted (Evo Blue) vs Total by Aircraft Type</div>
+        <div id="painted-by-type"></div>
+      </section>
+    </main>
+
+    <footer>&copy; <span id="year"></span> United Fleet Lookup</footer>
+
+    <!-- Vendor -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- App -->
+    <script type="module" src="assets/livery-tracking.js"></script>
+  </body>
+</html>
